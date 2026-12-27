@@ -25,6 +25,18 @@ a.button{background:#1F4A38;color:#FBF8F2;text-decoration:none;font-size:18px;fo
 <h1>As Old As</h1>
 <p>Learn about your age in history.</p>
 <a class="button" href="https://apps.apple.com/app/apple-store/id6823312873?pt=129370584&amp;ct=sharecard&amp;mt=8">Get it on the App Store</a>
-<script>location.replace(document.querySelector('a.button').href)</script>
+<div id="android" hidden>
+<p>As Old As is only on iPhone for now.<br>Follow us to hear about new versions.</p>
+<p style="margin-top:22px"><a class="button" href="https://www.instagram.com/asoldas.app/">Follow on Instagram</a></p>
+</div>
+<script>
+var store = document.querySelector('a.button');
+if (/Android/i.test(navigator.userAgent)) {
+  store.remove();
+  document.getElementById('android').hidden = false;
+} else {
+  location.replace(store.href);
+}
+</script>
 </body>
 </html>
